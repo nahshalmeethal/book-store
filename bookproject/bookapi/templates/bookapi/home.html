@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Library</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'bookapi/style.css' %}">
+</head>
+<body>
+    <h1>All Books</h1>
+    <ul>
+        {% for book in books %}
+            <li>
+                <strong>{{ book.title }}</strong>
+                <span>Author: {{ book.author }}</span>
+                <span>Genre: {{ book.genre }}</span>
+                <span>Year: {{ book.year_published }}</span>
+                <span>Rating: {{ book.rating }}</span>
+            </li>
+        {% empty %}
+            <li>No books available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
